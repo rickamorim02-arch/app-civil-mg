@@ -1,0 +1,10 @@
+{
+  "name": "APP CIVIL MG",
+  "short_name": "Civil MG",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f4f6fa",
+  "theme_color": "#081b35",
+  "lang": "pt-BR",
+  "icons": []
+}
