@@ -21,15 +21,38 @@ nav button{flex:1;max-width:155px;border:0;background:transparent;color:#617086;
 .taskrow{display:flex;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:12px 0}.taskrow:last-child{border:0}.taskrow input{width:20px;height:20px;accent-color:var(--green)}
 .pill{display:inline-block;background:#fff4d8;color:#775916;border-radius:99px;padding:4px 9px;font-size:11px;font-weight:750}
 @media(min-width:800px){main{padding:24px 30px 110px}nav{gap:10px}nav button{font-size:13px}}
+ 
+:root{--navy:#14243c;--paper:#f0f3f8;--ink:#17243a;--muted:#64748b;--line:#e0e6ef;--gold:#e8b94f}
+body{font:16px/1.6 system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:12px 20px;background:#14243c;box-shadow:none}
+.brand{gap:12px}.crest{width:40px;height:40px;border-radius:10px}.brand strong{font-size:14px;letter-spacing:.12em}.brand small{font-size:11px}
+main{max-width:1100px;padding:24px 18px 110px}
+h1{font-size:30px;letter-spacing:-1px;margin:0}h2,h3{letter-spacing:-.3px}
+.card{border:1px solid var(--line);border-radius:20px;padding:22px;margin:16px 0;box-shadow:0 4px 18px #14243c08}
+nav{padding:8px 8px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -5px 24px #14243c0b;gap:5px}
+nav button{font-size:11px;font-weight:650;min-width:0;padding:9px 2px}nav button span{font-size:22px;line-height:1.2}nav button.active{background:#e8eef8;color:#14243c;box-shadow:none}
+button{border-radius:12px;padding:11px 16px}button.primary{background:#14243c}
+select{padding:13px;border-radius:12px;background:#f8fafc}
+.lesson{padding:18px 0}.lesson>b{display:block;font-size:16px}
+details{margin:12px 0;background:#f5f7fb;border-radius:12px;padding:12px 15px}summary{cursor:pointer;font-weight:650;color:#24466d}details p{line-height:1.85;max-width:85ch}
+.checks{gap:18px}.checks label{font-size:13px;color:#475569}
+#shorts .card{max-width:760px;margin:20px auto;padding:26px}
+#quizCount{font-size:12px;color:#64748b;font-weight:700;letter-spacing:.08em}
+#quizText{font-size:clamp(21px,3vw,30px);line-height:1.45;min-height:150px;font-weight:600;letter-spacing:-.5px;display:flex;align-items:center}
+.quiz-actions,.quiz-nav{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.quiz-actions button{padding:18px;font-size:17px}.quiz-actions button:first-child{background:#e8f5ee;color:#17643d;border-color:#b8dfc8}.quiz-actions button:last-child{background:#fceeee;color:#9b3030;border-color:#edc5c5}
+#quizFeedback{min-height:52px;font-size:15px;color:#334155}.quiz-nav button{background:#f5f7fb}
+@media(min-width:900px){main{padding:30px 32px 110px}#reading .card{padding:26px}nav button{max-width:140px;font-size:12px}}
+@media(max-width:480px){main{padding:18px 12px 100px}.card{padding:16px}#shorts .card{padding:18px}nav button{font-size:10px}nav button span{font-size:19px}h1{font-size:26px}}
 </style></head><body>
 <header><div class="brand"><div class="crest">PCMG</div><div><strong>APP CIVIL MG</strong><small>Investigador de Polícia • Área de estudos</small></div></div></header>
 <main>
-<section id="home" class="view active"><span class="pill">PROJETO INDEPENDENTE</span><h1>Central de estudos</h1><p class="muted">Seu espaço de preparação para Investigador da Polícia Civil de Minas Gerais.</p>
+<section id="home" class="view"><span class="pill">PROJETO INDEPENDENTE</span><h1>Central de estudos</h1><p class="muted">Seu espaço de preparação para Investigador da Polícia Civil de Minas Gerais.</p>
 <div class="grid"><div class="card metric"><b id="mLessons">0</b><span class="muted">aulas cadastradas</span></div><div class="card metric"><b id="mTheory">0</b><span class="muted">teorias concluídas</span></div><div class="card metric"><b id="mQuestions">0</b><span class="muted">blocos de questões concluídos</span></div><div class="card metric"><b id="mTasks">0</b><span class="muted">tarefas pendentes</span></div></div>
 <div class="card"><h3>Como começar</h3><p>Entre em <b>Leitura</b>, escolha uma matéria e cadastre suas aulas. Marque teoria e questões separadamente. O progresso é salvo neste aparelho.</p><button class="primary" onclick="show('reading')">Abrir Leitura</button></div>
 <div class="card"><h3>Referência do concurso</h3><p>Investigador de Polícia I — PCMG, Edital nº 04/2024 (FGV). Confira sempre o edital e suas retificações antes de definir pesos, conteúdos e cronograma.</p><p class="hint">Esta versão inicial não contém questões ou respostas atribuídas à FGV. Os campos de conteúdo aguardam materiais de estudo confirmados.</p></div></section>
 
-<section id="shorts" class="view"><h1>Shorts</h1><div class="card"><label>Criminologia — aula</label><select id="quizLesson" onchange="qi=0;quiz()"></select><p id="quizCount"></p><p id="quizText"></p><button onclick="answer(true)">Certo</button> <button onclick="answer(false)">Errado</button><p id="quizFeedback" aria-live="polite"></p><button onclick="qi=Math.max(0,qi-1);quiz()">Anterior</button> <button onclick="qi=Math.min(19,qi+1);quiz()">Próxima</button></div></section>
+<section id="shorts" class="view active"><h1>Shorts</h1><div class="card"><label>Criminologia — aula</label><select id="quizLesson" onchange="qi=0;quiz()"></select><p id="quizCount"></p><p id="quizText"></p><div class="quiz-actions"><button onclick="answer(true)">✓ Certo</button><button onclick="answer(false)">× Errado</button></div><p id="quizFeedback" aria-live="polite"></p><div class="quiz-nav"><button onclick="qi=Math.max(0,qi-1);quiz()">‹ Anterior</button><button onclick="qi=Math.min(19,qi+1);quiz()">Próxima ›</button></div></div></section>
 
 <section id="reading" class="view"><h1>Leitura</h1><p class="muted">Cadastre aulas e acompanhe teoria e questões separadamente.</p><div class="card"><label for="subjectSelect"><b>Matéria</b></label><select id="subjectSelect"></select><div id="lessonList"></div><hr style="border:0;border-top:1px solid var(--line);margin:14px 0"><h3>Adicionar aula</h3><input id="lessonName" type="text" placeholder="Ex.: Aula 01 — Introdução"><button class="primary" onclick="addLesson()">Adicionar aula</button></div>
 <div class="card"><h3>Matérias do edital</h3><div id="subjectList"></div></div></section>
@@ -43,7 +66,7 @@ nav button{flex:1;max-width:155px;border:0;background:transparent;color:#617086;
 <section id="more" class="view"><h1>Mais</h1><div class="card"><h3>Anotações</h3><input id="noteTitle" type="text" placeholder="Título"><textarea id="noteBody" placeholder="Sua anotação..."></textarea><button class="primary" onclick="addNote()">Salvar anotação</button><div id="noteList"></div></div><div class="card"><h3>Backup dos dados</h3><p class="muted">Exporte uma cópia local ou restaure um backup JSON. Guarde o arquivo em local seguro.</p><button class="primary" onclick="backup()">Exportar backup</button><label style="display:block;margin-top:12px">Restaurar backup<input id="restoreFile" type="file" accept="application/json"></label><p id="backupStatus" class="hint"></p></div><div class="card"><h3>Privacidade e armazenamento</h3><p>Os dados deste MVP ficam no armazenamento local do navegador neste aparelho. Não há sincronização entre dispositivos nesta versão.</p><button onclick="window.print()">Imprimir página</button></div></section>
 </main>
 <nav aria-label="Navegação principal">
-<button data-view="home" class="active"><span>⌂</span>Início</button><button data-view="shorts"><span>⚡</span>Shorts</button><button data-view="reading"><span>▤</span>Leitura</button><button data-view="disc"><span>✎</span>Discursivas</button><button data-view="tasks"><span>☑</span>Tarefas</button><button data-view="stats"><span>▥</span>Desempenho</button><button data-view="more"><span>⋯</span>Mais</button>
+<button data-view="home"><span>⌂</span>Início</button><button data-view="shorts" class="active"><span>⚡</span>Shorts</button><button data-view="reading"><span>▤</span>Leitura</button><button data-view="disc"><span>✎</span>Discursivas</button><button data-view="tasks"><span>☑</span>Tarefas</button><button data-view="stats"><span>▥</span>Desempenho</button><button data-view="more"><span>⋯</span>Mais</button>
 </nav>
 <script>
 const subjects=['Língua Portuguesa','Raciocínio Lógico-Matemático','Informática Básica','Lei Orgânica da PCMG','Direito Administrativo','Direito Constitucional','Direito Penal','Direito Processual Penal','Legislação Penal e Processual Extravagante','Direitos Humanos','Medicina Legal','Criminologia'];
@@ -53,7 +76,7 @@ function load(){try{return JSON.parse(localStorage.getItem(KEY))||{lessons:{},ta
 function save(){localStorage.setItem(KEY,JSON.stringify(state));renderAll()}
 function show(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===id));if(id==='reading')renderLessons();if(id==='tasks')renderTasks();if(id==='stats')renderStats();if(id==='disc')renderDrafts();if(id==='more')renderNotes();window.scrollTo(0,0)}
 document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.view)));
-const sel=document.getElementById('subjectSelect');subjects.forEach((s,i)=>{let o=document.createElement('option');o.value=s;o.textContent=s;sel.append(o)});sel.addEventListener('change',renderLessons);
+const sel=document.getElementById('subjectSelect');subjects.forEach((s,i)=>{let o=document.createElement('option');o.value=s;o.textContent=s;sel.append(o)});sel.value='Criminologia';sel.addEventListener('change',renderLessons);
 function arr(s){let a=state.lessons[s]||(state.lessons[s]=[]);if(s==='Criminologia')CRIM.forEach((l,i)=>{if(!a.some(x=>x.id==='crim-'+i))a.push({id:'crim-'+i,name:'Aula '+String(i).padStart(2,'0')+' — '+l[0],theory:false,questions:false})});return a}
 function addLesson(){let s=sel.value,n=document.getElementById('lessonName').value.trim();if(!n)return;arr(s).push({id:Date.now()+Math.random(),name:n,theory:false,questions:false});document.getElementById('lessonName').value='';save()}
 function setCheck(s,id,k,v){let l=arr(s).find(x=>x.id===id);if(l){l[k]=v;save()}}
