@@ -53,6 +53,106 @@ globalThis.PCMG_CONTENT["Direito Administrativo"] = [
         "O cumprimento formal de uma regra pode coexistir com violação da moralidade.",
         true,
         "Uma conduta desleal pode respeitar a forma e ainda contrariar a ética administrativa."
+      ],
+      [
+        "A publicação regular corrige o vício de competência de quem praticou o ato.",
+        false,
+        "Dar publicidade ao ato não sana defeitos de autoria."
+      ],
+      [
+        "A publicidade oficial só viola a impessoalidade se mencionar o nome do gestor.",
+        false,
+        "Imagens e símbolos também podem identificar e promover a autoridade."
+      ],
+      [
+        "A vedação ao nepotismo depende sempre de lei municipal específica.",
+        false,
+        "Os princípios constitucionais permitem a incidência direta da vedação."
+      ],
+      [
+        "A moralidade administrativa depende exclusivamente da opinião pessoal do julgador.",
+        false,
+        "A avaliação considera padrões jurídicos de ética, probidade e boa-fé."
+      ],
+      [
+        "O administrador pode abrir mão de uma competência pública por acordo pessoal.",
+        false,
+        "A competência é irrenunciável, ressalvadas as formas legais de transferência de exercício."
+      ],
+      [
+        "A indicação recíproca de parentes entre autoridades pode configurar nepotismo cruzado.",
+        true,
+        "A troca de nomeações pode contornar indevidamente a proibição de favorecimento familiar."
+      ],
+      [
+        "Um município pode divulgar campanha de vacinação com indicação dos postos de atendimento.",
+        true,
+        "A orientação social é finalidade legítima da publicidade pública."
+      ],
+      [
+        "A autotutela exige autorização do Poder Legislativo para cada anulação.",
+        false,
+        "A própria Administração pode controlar a legalidade de seus atos."
+      ],
+      [
+        "O princípio da continuidade torna ilícita qualquer paralisação programada para manutenção.",
+        false,
+        "Há interrupções legalmente admitidas mediante as condições exigidas."
+      ],
+      [
+        "Uma exigência sem utilidade para a finalidade declarada falha no teste de adequação.",
+        true,
+        "O meio deve contribuir para o fim."
+      ],
+      [
+        "Exigir comprovantes diferentes de candidatos em situações idênticas, sem justificativa, viola a isonomia.",
+        true,
+        "A distinção precisa de fundamento objetivo pertinente à seleção."
+      ],
+      [
+        "Mesmo uma medida necessária pode impor sacrifício excessivo diante do benefício esperado.",
+        true,
+        "A proporcionalidade em sentido estrito pondera custos e benefícios."
+      ],
+      [
+        "Uma associação pode questionar uma decisão administrativa sem demonstrar prejuízo financeiro quando a lei lhe reconhece legitimidade para defender interesses coletivos.",
+        true,
+        "O controle da legalidade pode proteger interesses coletivos sem dano patrimonial."
+      ],
+      [
+        "O acesso aos fundamentos da punição facilita o exercício da ampla defesa.",
+        true,
+        "Conhecer as razões permite impugnar fatos e argumentos."
+      ],
+      [
+        "O dever de motivar uma decisão se satisfaz sempre com a expressão “por interesse público”.",
+        false,
+        "Uma fórmula vaga pode impedir a identificação dos fundamentos concretos."
+      ],
+      [
+        "A busca por resultados pode justificar a simplificação de rotinas burocráticas dispensáveis.",
+        true,
+        "A eficiência favorece procedimentos menos custosos dentro da legalidade."
+      ],
+      [
+        "Na esfera federal, uma nova interpretação administrativa não deve ser aplicada retroativamente para prejudicar o administrado.",
+        true,
+        "A Lei 9.784 protege a segurança jurídica diante da mudança interpretativa."
+      ],
+      [
+        "O rol de princípios do caput do art. 37 esgota os princípios administrativos.",
+        false,
+        "Há também princípios reconhecidos como razoabilidade e autotutela."
+      ],
+      [
+        "A utilização de critérios impessoais na fila de atendimento admite prioridades previstas em lei.",
+        true,
+        "A igualdade permite tratamento diferenciado por fundamento legítimo."
+      ],
+      [
+        "A especialidade permite à autarquia escolher livremente qualquer ramo de atuação.",
+        false,
+        "A entidade deve observar os fins que justificaram sua instituição."
       ]
     ]
   },
@@ -109,6 +209,106 @@ globalThis.PCMG_CONTENT["Direito Administrativo"] = [
         "Um costume reiterado autoriza o gestor a afastar lei válida.",
         false,
         "A prática administrativa não derroga a lei."
+      ],
+      [
+        "Como regra, é possível buscar proteção judicial sem esgotar todos os recursos administrativos.",
+        true,
+        "O acesso à Justiça independe, em geral, de esgotamento prévio."
+      ],
+      [
+        "O critério das relações jurídicas sofre críticas porque outros ramos também disciplinam relações entre Estado e particulares.",
+        true,
+        "O Direito Tributário é um exemplo dessa sobreposição."
+      ],
+      [
+        "O critério teleológico leva em conta os fins perseguidos pelo Estado.",
+        true,
+        "A finalidade é o eixo dessa abordagem."
+      ],
+      [
+        "Uma assembleia legislativa exerce função típica quando edita uma lei estadual.",
+        true,
+        "A produção legislativa integra a missão principal desse Poder."
+      ],
+      [
+        "No sistema de jurisdição una, processos administrativos disciplinares são proibidos.",
+        false,
+        "A unidade de jurisdição admite decisões administrativas sujeitas a controle judicial."
+      ],
+      [
+        "Um município tem soberania para afastar normas constitucionais federais.",
+        false,
+        "Sua autonomia é exercida dentro da Constituição."
+      ],
+      [
+        "República e presidencialismo designam classificações diferentes.",
+        true,
+        "A primeira é forma de governo e o segundo é sistema de governo."
+      ],
+      [
+        "A doutrina administrativa possui a mesma força obrigatória de uma lei pelo simples prestígio do autor.",
+        false,
+        "A produção doutrinária orienta a interpretação sem criar obrigação geral por si."
+      ],
+      [
+        "A soberania pertence à República Federativa do Brasil.",
+        true,
+        "Os entes que integram a Federação possuem autonomia."
+      ],
+      [
+        "O critério negativo procura delimitar a função administrativa por exclusão.",
+        true,
+        "Afasta as funções legislativa e jurisdicional para identificar o campo restante."
+      ],
+      [
+        "Ao expedir uma licença, a prefeitura executa concretamente a lei.",
+        true,
+        "Trata-se de exercício da função administrativa."
+      ],
+      [
+        "O Brasil adota a confederação como forma de Estado.",
+        false,
+        "A Constituição estabelece uma federação."
+      ],
+      [
+        "O critério do Poder Executivo abrange adequadamente toda a função administrativa brasileira.",
+        false,
+        "Ele deixa de fora atividades administrativas dos outros Poderes."
+      ],
+      [
+        "Uma sociedade privada passa a integrar formalmente a Administração por receber incentivo fiscal.",
+        false,
+        "O fomento não muda a posição orgânica da beneficiária."
+      ],
+      [
+        "A escola do serviço público define o Direito Administrativo exclusivamente pelo órgão que age.",
+        false,
+        "O critério se concentra no serviço público como atividade."
+      ],
+      [
+        "Uma súmula vinculante do STF alcança a administração municipal.",
+        true,
+        "O efeito vinculante atinge a Administração de todas as esferas."
+      ],
+      [
+        "A função política se confunde integralmente com a execução cotidiana de rotinas administrativas.",
+        false,
+        "A direção superior do governo envolve escolhas de orientação política."
+      ],
+      [
+        "A atividade de incentivo estatal à cultura pode ser analisada no sentido objetivo da Administração.",
+        true,
+        "O foco está no fomento desenvolvido."
+      ],
+      [
+        "O povo corresponde a todas as pessoas que se encontram no território em determinado instante.",
+        false,
+        "Essa descrição aproxima-se de população. Povo pressupõe vínculo jurídico-político."
+      ],
+      [
+        "O contencioso administrativo francês se caracteriza pela existência de uma única ordem jurisdicional comum.",
+        false,
+        "A dualidade distingue jurisdição administrativa e comum."
       ]
     ]
   },
@@ -165,6 +365,106 @@ globalThis.PCMG_CONTENT["Direito Administrativo"] = [
         "A criação de autarquia confere autonomia política para editar leis estaduais.",
         false,
         "Sua autonomia é administrativa. A competência legislativa permanece com os entes políticos."
+      ],
+      [
+        "Órgãos independentes têm origem constitucional e ocupam a cúpula de suas funções.",
+        true,
+        "Sua posição afasta a subordinação hierárquica a outro órgão."
+      ],
+      [
+        "Na descentralização por colaboração, a execução pode ser atribuída por contrato.",
+        true,
+        "A concessão exemplifica essa técnica."
+      ],
+      [
+        "Um contrato celebrado pelo governador é suficiente para criar autarquia estadual.",
+        false,
+        "É necessária lei específica."
+      ],
+      [
+        "O Estado presta serviço de forma centralizada quando atua por sua própria secretaria.",
+        true,
+        "A execução permanece na pessoa política titular."
+      ],
+      [
+        "Uma pessoa jurídica pode ter simultaneamente órgãos centrais e locais.",
+        true,
+        "A extensão territorial distingue as duas categorias."
+      ],
+      [
+        "A câmara municipal pode ter capacidade judiciária para defender prerrogativas próprias.",
+        true,
+        "A defesa institucional é exceção à ausência de personalidade jurídica."
+      ],
+      [
+        "Um órgão singular pode contar com numerosos auxiliares.",
+        true,
+        "A classificação considera quem forma a decisão."
+      ],
+      [
+        "Órgão colegiado é aquele em que um único titular forma a vontade decisória.",
+        false,
+        "A decisão colegiada resulta da atuação de vários membros."
+      ],
+      [
+        "A existência de vários servidores torna o órgão necessariamente composto.",
+        false,
+        "Órgão composto reúne outros órgãos em sua estrutura."
+      ],
+      [
+        "Uma agência reguladora federal pode ser autarquia sob regime especial.",
+        true,
+        "O regime especial reforça a autonomia prevista na legislação setorial."
+      ],
+      [
+        "O recurso hierárquico impróprio é consequência automática da vinculação de uma autarquia.",
+        false,
+        "A revisão por autoridade externa à hierarquia depende de previsão legal."
+      ],
+      [
+        "A distribuição interna de competências por área geográfica caracteriza desconcentração territorial.",
+        true,
+        "O critério de divisão é a região de atuação."
+      ],
+      [
+        "Concentrar competências antes repartidas entre órgãos exige transferi-las a outra pessoa.",
+        false,
+        "A concentração reúne atribuições dentro da mesma pessoa jurídica."
+      ],
+      [
+        "Qualquer órgão público pode ajuizar ação patrimonial em nome próprio.",
+        false,
+        "A capacidade processual excepcional protege prerrogativas institucionais específicas."
+      ],
+      [
+        "No plano federal, o contrato de gestão é requisito para a qualificação de agência executiva.",
+        true,
+        "Também se exige plano estratégico de reestruturação e desenvolvimento institucional em andamento."
+      ],
+      [
+        "A imunidade tributária recíproca das autarquias alcança indistintamente qualquer tributo.",
+        false,
+        "Ela se refere a impostos sobre patrimônio, renda e serviços vinculados às finalidades essenciais ou delas decorrentes."
+      ],
+      [
+        "A qualificação como agência executiva transforma a autarquia em empresa pública.",
+        false,
+        "A qualificação não muda a natureza jurídica da entidade."
+      ],
+      [
+        "O ministério possui personalidade jurídica própria porque administra orçamento.",
+        false,
+        "Autonomia orçamentária não cria uma nova pessoa jurídica."
+      ],
+      [
+        "A extinção de uma autarquia exige intervenção legislativa.",
+        true,
+        "A simetria das formas impede sua extinção por mero decreto."
+      ],
+      [
+        "A teoria do mandato explica a atuação do agente por meio da imputação orgânica.",
+        false,
+        "A imputação é fundamento da teoria do órgão. O mandato pressupõe outorga de poderes."
       ]
     ]
   },
@@ -221,6 +521,106 @@ globalThis.PCMG_CONTENT["Direito Administrativo"] = [
         "A atuação em atividade econômica retira a estatal da administração indireta.",
         false,
         "O objeto econômico não desfaz o vínculo institucional."
+      ],
+      [
+        "Estatais exploradoras de atividade econômica se submetem a obrigações trabalhistas próprias das empresas privadas.",
+        true,
+        "A Constituição aproxima seu regime daquele aplicado aos concorrentes privados."
+      ],
+      [
+        "A compra de ações minoritárias pelo Estado transforma automaticamente uma companhia privada em sociedade de economia mista.",
+        false,
+        "Faltam, entre outros requisitos, autorização legislativa e controle público."
+      ],
+      [
+        "O Estado pode controlar uma companhia mesmo sem possuir todas as ações preferenciais sem voto.",
+        true,
+        "O controle relevante recai sobre os votos."
+      ],
+      [
+        "Uma empresa pública pode ter todo o capital pertencente a um único ente político.",
+        true,
+        "A pluralidade de sócios não é obrigatória."
+      ],
+      [
+        "Uma fundação pública de direito privado também integra a administração indireta.",
+        true,
+        "A personalidade privada é compatível com essa posição administrativa."
+      ],
+      [
+        "A Justiça do Trabalho julga, em regra, litígio trabalhista entre empresa pública federal e empregado celetista.",
+        true,
+        "A competência especializada prevalece nessa matéria."
+      ],
+      [
+        "Cabe à lei complementar definir as áreas de atuação das fundações mencionadas no art. 37, XIX.",
+        true,
+        "Essa atribuição difere da lei específica que autoriza a instituição."
+      ],
+      [
+        "O controle pelos tribunais de contas pode alcançar empresas estatais.",
+        true,
+        "O regime privado não elimina o dever de prestar contas de recursos públicos."
+      ],
+      [
+        "Todos os bens de qualquer sociedade de economia mista são públicos pelo critério da titularidade.",
+        false,
+        "A titular é pessoa de direito privado, embora a afetação a serviço público possa trazer proteção especial."
+      ],
+      [
+        "Uma autorização legislativa genérica na lei instituidora pode permitir a criação de subsidiárias nos termos reconhecidos pelo STF.",
+        true,
+        "A autorização prévia pode dispensar lei individual para cada subsidiária."
+      ],
+      [
+        "O empregado concursado de empresa pública adquire automaticamente a estabilidade do art. 41 após três anos.",
+        false,
+        "Essa estabilidade é própria de servidor nomeado para cargo efetivo."
+      ],
+      [
+        "O registro de fundação pública de direito privado dispensa autorização legislativa se a finalidade for educacional.",
+        false,
+        "A atividade social não afasta a exigência de autorização por lei específica."
+      ],
+      [
+        "O patrimônio destinado a uma fundação pode ser livremente distribuído como lucro aos instituidores.",
+        false,
+        "A fundação vincula o patrimônio a uma finalidade institucional."
+      ],
+      [
+        "A Constituição permite ao Estado explorar diretamente qualquer atividade econômica por simples conveniência arrecadatória.",
+        false,
+        "Fora das ressalvas constitucionais, exigem-se segurança nacional ou relevante interesse coletivo nos termos legais."
+      ],
+      [
+        "Uma sociedade limitada com controle estatal e capital privado satisfaz a forma legal de sociedade de economia mista.",
+        false,
+        "A sociedade de economia mista deve ser sociedade anônima."
+      ],
+      [
+        "O concurso público para estatal pode resultar na celebração de contrato de trabalho.",
+        true,
+        "O aprovado ocupa emprego público."
+      ],
+      [
+        "A empresa estatal concorrencial pode receber privilégio fiscal exclusivo apenas por pertencer ao Estado.",
+        false,
+        "O art. 173 veda privilégios fiscais não extensíveis às empresas privadas do setor."
+      ],
+      [
+        "A participação de sociedade de economia mista federal como ré basta para federalizar uma causa cível comum.",
+        false,
+        "A regra que inclui a empresa pública federal não inclui automaticamente a sociedade de economia mista."
+      ],
+      [
+        "A fundação autárquica é sempre uma sociedade empresária.",
+        false,
+        "Sua personalidade é de direito público e sua base é patrimonial."
+      ],
+      [
+        "Empresas públicas e sociedades de economia mista estão excluídas do regime falimentar da Lei 11.101/2005.",
+        true,
+        "A exclusão consta do art. 2º dessa lei."
       ]
     ]
   },
@@ -277,6 +677,106 @@ globalThis.PCMG_CONTENT["Direito Administrativo"] = [
         "O excesso de poder se caracteriza exclusivamente pelo propósito impróprio.",
         false,
         "O excesso diz respeito ao limite da competência. A finalidade viciada identifica o desvio."
+      ],
+      [
+        "A coercibilidade exige concordância prévia do particular com a ordem.",
+        false,
+        "A ordem pode ser imposta independentemente de aceitação."
+      ],
+      [
+        "Punir servidor por falta funcional envolve poder disciplinar mesmo quando também existe relação hierárquica.",
+        true,
+        "A sanção decorre da infração a dever funcional."
+      ],
+      [
+        "Em regra, investigar a autoria de uma infração penal é função de polícia judiciária.",
+        true,
+        "A investigação penal distingue-se da fiscalização administrativa de atividades."
+      ],
+      [
+        "Um decreto autônomo federal pode extinguir cargo público ocupado por razões de economia.",
+        false,
+        "A hipótese constitucional de extinção por decreto exige cargo ou função vaga."
+      ],
+      [
+        "Na delegação federal, a titularidade da competência passa definitivamente ao delegado.",
+        false,
+        "Transfere-se o exercício de parte da competência."
+      ],
+      [
+        "O governador exerce poder hierárquico sobre o prefeito de cada município do estado.",
+        false,
+        "Os entes federativos são autônomos."
+      ],
+      [
+        "Um chefe que aplica sanção acima do limite de sua competência pratica apenas desvio de finalidade.",
+        false,
+        "Ultrapassar a competência caracteriza excesso de poder."
+      ],
+      [
+        "Na esfera federal, a autoridade delegante pode revogar a delegação a qualquer tempo.",
+        true,
+        "A transferência do exercício é reversível."
+      ],
+      [
+        "O exercício regular do poder de polícia pode fundamentar a cobrança de taxa instituída em lei.",
+        true,
+        "A Constituição prevê esse fato gerador de taxa."
+      ],
+      [
+        "Distribuir processos entre subordinados conforme as atribuições internas expressa organização hierárquica.",
+        true,
+        "A direção do trabalho decorre da hierarquia."
+      ],
+      [
+        "O ciclo de polícia exige que toda fiscalização termine com sanção.",
+        false,
+        "A fiscalização pode concluir pela regularidade da conduta."
+      ],
+      [
+        "O ato federal de delegação e sua revogação devem ser publicados no meio oficial.",
+        true,
+        "A publicidade permite conhecer os limites da competência delegada."
+      ],
+      [
+        "É possível reorganizar por decreto a administração federal sem aumentar despesas nem criar ou extinguir órgãos.",
+        true,
+        "A hipótese está prevista no art. 84, VI, da Constituição."
+      ],
+      [
+        "A polícia administrativa atua exclusivamente antes da infração.",
+        false,
+        "Pode também aplicar sanções depois de constatada a irregularidade."
+      ],
+      [
+        "O ato praticado por delegação federal considera-se editado pela autoridade delegante.",
+        false,
+        "A decisão é atribuída ao delegado e deve indicar essa qualidade."
+      ],
+      [
+        "Um agente pode abusar do poder ao deixar deliberadamente de agir quando tinha dever funcional de fazê-lo.",
+        true,
+        "O abuso pode ocorrer por omissão."
+      ],
+      [
+        "Toda atividade de polícia administrativa é necessariamente discricionária.",
+        false,
+        "Há atos vinculados, como licenças com requisitos legais exaustivos."
+      ],
+      [
+        "Fiscalizar periodicamente elevadores constitui atuação preventiva de polícia administrativa.",
+        true,
+        "A medida busca reduzir riscos à coletividade."
+      ],
+      [
+        "A aplicação de multa sanitária a restaurante sem vínculo especial com o Estado decorre do poder disciplinar.",
+        false,
+        "A restrição geral decorre do poder de polícia."
+      ],
+      [
+        "O regulamento executivo pode detalhar procedimentos para cumprir obrigação prevista em lei.",
+        true,
+        "Ele viabiliza a fiel execução da lei."
       ]
     ]
   },
@@ -333,6 +833,106 @@ globalThis.PCMG_CONTENT["Direito Administrativo"] = [
         "O desvio de finalidade se convalida com simples ratificação do superior.",
         false,
         "A finalidade viciada constitui defeito insanável."
+      ],
+      [
+        "O silêncio pode produzir efeito jurídico quando a lei atribui consequência à falta de decisão.",
+        true,
+        "O efeito depende da disciplina aplicável."
+      ],
+      [
+        "A competência administrativa é livremente renunciável pelo titular.",
+        false,
+        "A atribuição legal é irrenunciável."
+      ],
+      [
+        "Um ato pode apresentar defeito de forma pela omissão de uma solenidade essencial.",
+        true,
+        "Uma etapa obrigatória pode integrar a forma de produção do ato."
+      ],
+      [
+        "A autorização administrativa comum tem sempre o mesmo caráter vinculado da licença.",
+        false,
+        "Na classificação tradicional, a autorização é em regra discricionária e precária."
+      ],
+      [
+        "A ordem de serviço que organiza rotinas internas é ato ordinatório.",
+        true,
+        "Sua função é disciplinar o funcionamento da repartição."
+      ],
+      [
+        "A autorização e a licença podem ser unilaterais apesar de dependerem de requerimento.",
+        true,
+        "O pedido do interessado não transforma a decisão em contrato."
+      ],
+      [
+        "Um ato geral é aquele dirigido a destinatários individualmente determinados.",
+        false,
+        "O ato geral alcança destinatários indeterminados em situação abstrata."
+      ],
+      [
+        "Um ato simples pode resultar da deliberação de órgão colegiado.",
+        true,
+        "Conta-se a vontade do órgão, mesmo quando vários membros votam."
+      ],
+      [
+        "O motivo e a motivação são sinônimos perfeitos.",
+        false,
+        "Motivo é o pressuposto da decisão. Motivação é sua exposição."
+      ],
+      [
+        "Um ato já formado pode depender de termo inicial para produzir efeitos.",
+        true,
+        "Perfeição e eficácia são planos distintos."
+      ],
+      [
+        "A convalidação produz efeitos exclusivamente a partir da correção.",
+        false,
+        "A correção válida normalmente retroage à origem do ato."
+      ],
+      [
+        "Um ato vinculado válido não comporta revogação por simples conveniência.",
+        true,
+        "Falta margem de mérito para sua retirada discricionária."
+      ],
+      [
+        "Ato perfeito é necessariamente ato válido.",
+        false,
+        "A conclusão das etapas de formação não garante conformidade jurídica."
+      ],
+      [
+        "Na esfera federal, a anulação de ato favorável ao destinatário de boa-fé está em regra sujeita a decadência de cinco anos.",
+        true,
+        "O art. 54 da Lei 9.784 ressalva a má-fé comprovada."
+      ],
+      [
+        "O parecer meramente opinativo vincula necessariamente a autoridade que decide.",
+        false,
+        "A manifestação consultiva não vinculante admite decisão divergente fundamentada."
+      ],
+      [
+        "A superveniência de norma incompatível com a manutenção de ato anterior pode caracterizar caducidade do ato.",
+        true,
+        "A causa da retirada é a alteração normativa posterior."
+      ],
+      [
+        "A execução física de uma demolição é a própria declaração administrativa que a ordenou.",
+        false,
+        "A execução material distingue-se do ato que determinou a medida."
+      ],
+      [
+        "A contraposição ocorre quando o beneficiário renuncia voluntariamente ao direito.",
+        false,
+        "Na contraposição, um novo ato produz efeitos incompatíveis com os anteriores."
+      ],
+      [
+        "A revogação elimina em regra os efeitos já produzidos desde a origem.",
+        false,
+        "Sua eficácia é normalmente prospectiva."
+      ],
+      [
+        "A finalidade específica de uma competência limita as escolhas do administrador.",
+        true,
+        "Mesmo um fim público diferente do legalmente previsto pode caracterizar desvio."
       ]
     ]
   },
@@ -389,6 +989,106 @@ globalThis.PCMG_CONTENT["Direito Administrativo"] = [
         "A permissão de serviço público se formaliza exclusivamente por ato verbal.",
         false,
         "A Lei 8.987 exige contrato de adesão."
+      ],
+      [
+        "O término do prazo da concessão constitui encampação.",
+        false,
+        "O advento do termo contratual é causa autônoma de extinção."
+      ],
+      [
+        "A contratação de terceiros pela concessionária para atividades acessórias não cria, por si, contrato entre esses terceiros e o concedente.",
+        true,
+        "O vínculo contratual é firmado com a concessionária."
+      ],
+      [
+        "A fiscalização do concedente elimina a responsabilidade da concessionária pelos prejuízos causados na prestação.",
+        false,
+        "O controle estatal não exclui nem atenua essa responsabilidade."
+      ],
+      [
+        "O usuário pode comunicar irregularidades ao poder concedente.",
+        true,
+        "A participação do usuário contribui para o controle da prestação."
+      ],
+      [
+        "Uma concessão comum pode ser precedida da execução de obra pública.",
+        true,
+        "A exploração do serviço pode permitir recuperar o investimento na obra."
+      ],
+      [
+        "O consumo residencial de água medido por hidrômetro exemplifica uso individualizável.",
+        true,
+        "É possível identificar o usuário e mensurar a prestação."
+      ],
+      [
+        "A generalidade permite ao prestador escolher livremente os usuários mais lucrativos.",
+        false,
+        "O atendimento deve observar critérios impessoais e as condições do serviço."
+      ],
+      [
+        "A taxa de serviço pode remunerar qualquer atividade estatal indivisível.",
+        false,
+        "Exigem-se especificidade e divisibilidade."
+      ],
+      [
+        "A autorização para explorar receitas acessórias transfere ao particular a titularidade do serviço.",
+        false,
+        "A receita integra a economia da concessão sem alterar a titularidade."
+      ],
+      [
+        "A modicidade obriga toda concessionária a prestar serviços gratuitamente.",
+        false,
+        "A modicidade busca tarifas acessíveis e compatíveis com o equilíbrio contratual."
+      ],
+      [
+        "A subconcessão exige autorização expressa do poder concedente e previsão contratual.",
+        true,
+        "Também se exige a seleção licitatória legalmente prevista."
+      ],
+      [
+        "A concessionária pode abandonar o serviço assim que ajuizar ação de rescisão por inadimplemento do concedente.",
+        false,
+        "A Lei 8.987 exige a continuidade até decisão judicial transitada em julgado."
+      ],
+      [
+        "Iluminação pública de ruas é exemplo de serviço prestado à coletividade de forma indivisível.",
+        true,
+        "Não se individualiza a parcela consumida por cada morador."
+      ],
+      [
+        "A cortesia no atendimento é componente legal do serviço adequado.",
+        true,
+        "O tratamento dispensado ao usuário integra a avaliação da qualidade."
+      ],
+      [
+        "Na extinção da concessão, a reversão pode envolver indenização por investimentos vinculados a bens reversíveis ainda não amortizados.",
+        true,
+        "A indenização observa os requisitos legais e contratuais."
+      ],
+      [
+        "Intervir na concessão extingue imediatamente o contrato.",
+        false,
+        "A intervenção admite o retorno da gestão à concessionária."
+      ],
+      [
+        "A concessão comum é outorgada sem limite temporal.",
+        false,
+        "A concessão deve ter prazo determinado."
+      ],
+      [
+        "A intervenção pode ser usada para assegurar a adequação da prestação.",
+        true,
+        "O objetivo é restaurar a regularidade do serviço e o cumprimento das normas."
+      ],
+      [
+        "O decreto de intervenção deve indicar o interventor, o prazo, os objetivos e os limites da medida.",
+        true,
+        "Esses elementos delimitam a atuação excepcional do concedente."
+      ],
+      [
+        "A diferenciação tarifária é proibida mesmo diante de custos específicos de atendimento a segmentos distintos.",
+        false,
+        "A lei admite diferenciação fundada em características técnicas e custos específicos."
       ]
     ]
   },
@@ -445,6 +1145,106 @@ globalThis.PCMG_CONTENT["Direito Administrativo"] = [
         "Toda sociedade de economia mista responde pelo art. 37, § 6º, apenas por ser estatal.",
         false,
         "Para pessoas privadas, a regra constitucional exige prestação de serviço público."
+      ],
+      [
+        "A vítima de ato comissivo de agente em serviço deve aguardar a conclusão do processo disciplinar para pedir reparação.",
+        false,
+        "A pretensão civil não depende desse encerramento."
+      ],
+      [
+        "A vítima pode buscar indenização por dano moral decorrente de conduta estatal.",
+        true,
+        "A reparação não se limita a prejuízos materiais."
+      ],
+      [
+        "Uma empresa privada sem função pública passa a responder pelo art. 37, § 6º, apenas por vender material de escritório ao governo.",
+        false,
+        "O fornecimento de bens não equivale à prestação delegada de serviço público."
+      ],
+      [
+        "O abuso de uma atribuição funcional pode gerar responsabilidade do ente perante a vítima.",
+        true,
+        "O excesso não rompe sozinho o vínculo da conduta com a função."
+      ],
+      [
+        "A reforma de qualquer sentença em recurso gera automaticamente indenização por erro judiciário.",
+        false,
+        "A simples revisão da decisão não basta para caracterizar dever de indenizar."
+      ],
+      [
+        "A responsabilidade por dano ambiental segue, na jurisprudência do STJ, a teoria do risco integral.",
+        true,
+        "É uma hipótese especial que exige vínculo causal com a atividade."
+      ],
+      [
+        "Uma autarquia responde diretamente pelos danos que seus agentes causarem nessa qualidade.",
+        true,
+        "Ela possui personalidade de direito público própria."
+      ],
+      [
+        "O direito de regresso permite cobrar automaticamente todo o valor pago de qualquer chefe do setor.",
+        false,
+        "Exige-se participação causal e dolo ou culpa do responsável."
+      ],
+      [
+        "O reconhecimento de força maior exclui a responsabilidade mesmo quando comprovada contribuição causal da Administração.",
+        false,
+        "A ruptura completa exige que o evento explique sozinho o prejuízo."
+      ],
+      [
+        "A teoria do risco integral e a do risco administrativo tratam igualmente as excludentes de responsabilidade.",
+        false,
+        "O risco administrativo admite excludentes causais, ao contrário da formulação integral."
+      ],
+      [
+        "Uma obra pública lícita que imponha prejuízo excepcional e individualizado pode gerar indenização.",
+        true,
+        "A repartição dos encargos públicos fundamenta essa proteção."
+      ],
+      [
+        "O Estado deve indenizar quem ficar preso além do tempo fixado na sentença.",
+        true,
+        "A garantia é expressa no art. 5º, LXXV, da Constituição."
+      ],
+      [
+        "A mera insatisfação comum de todos os moradores com um desvio temporário de trânsito demonstra dano especial.",
+        false,
+        "É preciso demonstrar sacrifício diferenciado além dos incômodos ordinários."
+      ],
+      [
+        "Na fuga de preso, o STF exige nexo causal direto entre a fuga e o dano causado pelo foragido para responsabilizar objetivamente o Estado.",
+        true,
+        "A mera condição de foragido não basta segundo o Tema 362."
+      ],
+      [
+        "Um fenômeno natural pode coexistir com falha estatal relevante para o dano.",
+        true,
+        "É preciso examinar se a omissão contribuiu para o resultado."
+      ],
+      [
+        "A teoria do risco integral dispensa a demonstração da existência de dano.",
+        false,
+        "Sem dano não há prejuízo a reparar."
+      ],
+      [
+        "A ação regressiva contra agente público segue a mesma regra objetiva da relação externa com a vítima.",
+        false,
+        "Na relação interna, exige-se responsabilidade subjetiva."
+      ],
+      [
+        "Na teoria da culpa administrativa, a prestação tardia pode representar falha do serviço.",
+        true,
+        "O atraso relevante é uma das formas de funcionamento defeituoso."
+      ],
+      [
+        "A condição de servidor basta para responsabilizar o ente por qualquer conduta da vida privada.",
+        false,
+        "É necessário vínculo entre a atuação e a qualidade de agente público."
+      ],
+      [
+        "O dano causado a usuário por concessionária em serviço pode gerar responsabilidade direta da própria prestadora.",
+        true,
+        "A concessionária responde pelos danos ligados à execução do serviço."
       ]
     ]
   },
@@ -501,6 +1301,106 @@ globalThis.PCMG_CONTENT["Direito Administrativo"] = [
         "A estabilidade impede demissão em processo administrativo com ampla defesa.",
         false,
         "A Constituição admite a perda do cargo por esse procedimento."
+      ],
+      [
+        "A reintegração pode decorrer da invalidação judicial da demissão de servidor estável.",
+        true,
+        "Ela restabelece o vínculo funcional anterior."
+      ],
+      [
+        "Basta chamar um contrato de temporário para suprir indefinidamente demanda ordinária permanente.",
+        false,
+        "O vínculo excepcional depende de necessidade transitória e justificativa concreta."
+      ],
+      [
+        "Um servidor investido no mandato de prefeito pode continuar exercendo o cargo administrativo sempre que houver horários compatíveis.",
+        false,
+        "O afastamento é obrigatório, facultada a opção pela remuneração."
+      ],
+      [
+        "A seleção para cargo efetivo pode consistir unicamente em avaliação de títulos.",
+        false,
+        "A Constituição exige provas ou provas e títulos."
+      ],
+      [
+        "O estrangeiro pode acessar cargo público nos termos da lei.",
+        true,
+        "O art. 37, I, prevê essa possibilidade."
+      ],
+      [
+        "Um particular convocado para atuar como jurado exerce função pública transitória.",
+        true,
+        "Ele colabora com o Estado sem ocupar cargo permanente."
+      ],
+      [
+        "A recondução do ocupante estável decorrente da reintegração do antigo titular sempre gera indenização.",
+        false,
+        "A Constituição prevê recondução ao cargo de origem sem indenização nessa hipótese."
+      ],
+      [
+        "Em regra, o aprovado em primeiro lugar pode exigir posse no dia seguinte à homologação.",
+        false,
+        "A Administração dispõe do prazo de validade para efetuar a nomeação, respeitados os direitos do aprovado."
+      ],
+      [
+        "Um servidor de carreira pode ocupar cargo em comissão.",
+        true,
+        "A Constituição inclusive reserva parte desses cargos a servidores de carreira conforme a lei."
+      ],
+      [
+        "A proibição constitucional de acumulação remunerada ignora empregos em empresas públicas.",
+        false,
+        "A regra se estende aos empregos e funções das entidades abrangidas pelo art. 37, XVII."
+      ],
+      [
+        "Dois cargos privativos de profissionais de saúde com profissões regulamentadas admitem acumulação com horários compatíveis e observância das demais condições.",
+        true,
+        "A hipótese consta do art. 37, XVI, c."
+      ],
+      [
+        "O cargo em comissão exige aprovação em concurso específico para a função de chefia.",
+        false,
+        "A nomeação para cargo em comissão declarado em lei é exceção ao concurso."
+      ],
+      [
+        "A abertura de novo concurso durante o prazo do anterior não gera por si só nomeação para todo o cadastro de reserva.",
+        true,
+        "É preciso analisar eventual preterição arbitrária conforme o Tema 784."
+      ],
+      [
+        "O Judiciário pode aumentar vencimentos de servidores com fundamento exclusivo na isonomia.",
+        false,
+        "A Súmula Vinculante 37 impede que o Judiciário assuma essa função legislativa."
+      ],
+      [
+        "O servidor estável que perde o cargo por extinção fica necessariamente sem qualquer remuneração.",
+        false,
+        "A Constituição prevê disponibilidade com remuneração proporcional até o adequado aproveitamento."
+      ],
+      [
+        "O servidor eleito vereador pode manter o exercício do cargo público se houver compatibilidade de horários.",
+        true,
+        "Nessa situação, pode receber as vantagens do cargo e a remuneração do mandato."
+      ],
+      [
+        "A criação de vantagens remuneratórias exige observar a iniciativa legislativa competente.",
+        true,
+        "A fixação da remuneração se submete à reserva legal e às regras de iniciativa."
+      ],
+      [
+        "A contratação temporária exige hipóteses estabelecidas em lei.",
+        true,
+        "A necessidade temporária de excepcional interesse público deve se enquadrar na previsão legal."
+      ],
+      [
+        "Todo agente público recebe remuneração dos cofres públicos.",
+        false,
+        "Há agentes honoríficos que atuam gratuitamente."
+      ],
+      [
+        "O prazo de validade de concurso pode ser inferior a dois anos.",
+        true,
+        "Dois anos é o limite inicial máximo."
       ]
     ]
   },
@@ -557,6 +1457,106 @@ globalThis.PCMG_CONTENT["Direito Administrativo"] = [
         "Em infração permanente, o prazo geral de oito anos para sanções começa quando cessa a permanência.",
         true,
         "O art. 23 distingue a ocorrência do fato da cessação da permanência."
+      ],
+      [
+        "A punição pela Lei de Improbidade tem natureza exclusivamente criminal.",
+        false,
+        "A ação de improbidade tem caráter repressivo civil e admite repercussões em outras esferas."
+      ],
+      [
+        "Na lesão ao erário, a multa civil é necessariamente calculada sobre a remuneração mensal do agente.",
+        false,
+        "No art. 10, a referência ordinária é o valor do dano."
+      ],
+      [
+        "A indisponibilidade de bens equivale à perda definitiva do patrimônio antes da sentença.",
+        false,
+        "A medida é provisória e busca assegurar a recomposição patrimonial cabível."
+      ],
+      [
+        "Uma contratação dolosamente direcionada com pagamento por serviço inexistente pode gerar lesão ao erário.",
+        true,
+        "O desembolso sem contraprestação evidencia perda efetiva."
+      ],
+      [
+        "A perda da função pública por improbidade se efetiva assim que a ação é ajuizada.",
+        false,
+        "A efetivação dessa sanção exige trânsito em julgado."
+      ],
+      [
+        "O acordo de não persecução civil fica proibido depois de ajuizada a ação.",
+        false,
+        "A lei admite o acordo durante a ação e até na execução da sentença."
+      ],
+      [
+        "O sucessor de quem causou dano ao erário responde pela reparação até o limite da herança recebida.",
+        true,
+        "A obrigação patrimonial respeita o limite da transmissão."
+      ],
+      [
+        "O afastamento cautelar judicial pode preservar a remuneração do agente.",
+        true,
+        "A medida cautelar prevista no art. 20 não implica perda remuneratória."
+      ],
+      [
+        "A suspensão dos direitos políticos do condenado se transmite aos herdeiros.",
+        false,
+        "É sanção pessoal e intransmissível."
+      ],
+      [
+        "Na hipótese do art. 9º, a multa civil tem como referência o acréscimo patrimonial ilícito.",
+        true,
+        "A base legal ordinária corresponde à vantagem patrimonial obtida."
+      ],
+      [
+        "O acordo de não persecução civil deve contemplar o ressarcimento integral do dano existente.",
+        true,
+        "O art. 17-B também exige a reversão da vantagem indevida à pessoa jurídica lesada."
+      ],
+      [
+        "Um agente temporário pode praticar ato de improbidade no exercício da função.",
+        true,
+        "O conceito legal abrange vínculos transitórios e até não remunerados."
+      ],
+      [
+        "O ajuizamento da ação de improbidade interrompe a prescrição das sanções.",
+        true,
+        "É um dos marcos interruptivos previstos no art. 23."
+      ],
+      [
+        "A ausência de enriquecimento pessoal impede toda condenação por improbidade.",
+        false,
+        "Há também atos de lesão ao erário e contra princípios."
+      ],
+      [
+        "Usar dolosamente servidores públicos em obra particular para obter vantagem indevida pode configurar enriquecimento ilícito.",
+        true,
+        "O art. 9º contempla o uso indevido de trabalho público em atividade particular."
+      ],
+      [
+        "A aprovação das contas pelo tribunal de contas impede a aplicação das sanções da Lei de Improbidade.",
+        false,
+        "A aprovação ou rejeição das contas não vincula automaticamente o julgamento da ação."
+      ],
+      [
+        "A imprescritibilidade do ressarcimento por improbidade dolosa torna imprescritível também a multa civil.",
+        false,
+        "O Tema 897 trata do ressarcimento. As sanções seguem o regime prescricional próprio."
+      ],
+      [
+        "A irregularidade formal sem perda patrimonial efetiva basta para exigir ressarcimento integral pelo art. 10.",
+        false,
+        "O ressarcimento pressupõe prejuízo patrimonial demonstrado."
+      ],
+      [
+        "A proibição de contratar com o poder público pode alcançar contratação indireta por sociedade da qual o condenado seja sócio majoritário.",
+        true,
+        "O art. 12 prevê expressamente essa extensão."
+      ],
+      [
+        "Uma mesma conduta pode gerar consequências disciplinares e sanções de improbidade.",
+        true,
+        "As esferas têm fundamentos próprios, observados os limites de comunicação e de dupla punição."
       ]
     ]
   }
