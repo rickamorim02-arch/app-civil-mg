@@ -2,7 +2,15 @@
 <html lang="pt-BR"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#081b35"><meta name="description" content="Aplicativo de estudos para Investigador da Polícia Civil de Minas Gerais.">
-<link rel="manifest" href="manifest.webmanifest"><title>APP CIVIL MG</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="./pcmg-192.png"><link rel="apple-touch-icon" href="./pcmg-192.png">
+<script>
+let pcmgInstallEvent=null;
+window.addEventListener('beforeinstallprompt',event=>{
+ event.preventDefault();
+ pcmgInstallEvent=event;
+ window.dispatchEvent(new Event('pcmg-ready'));
+});
+</script><title>APP CIVIL MG</title>
 <style>
 :root{--navy:#081b35;--navy2:#102b4e;--gold:#e4bd58;--paper:#f4f6fa;--ink:#15243a;--muted:#718096;--line:#dce3ed;--green:#147d55}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
@@ -69,7 +77,13 @@ nav{background:#0d2037;border:0}nav button{color:#b7c8db}nav button.active{backg
 
 <section id="stats" class="view"><h1>Desempenho</h1><p class="muted">Resumo calculado a partir das marcações realizadas neste aparelho.</p><div class="grid"><div class="card metric"><b id="sTotal">0</b><span class="muted">aulas</span></div><div class="card metric"><b id="sTheory">0%</b><span class="muted">teoria concluída</span></div><div class="card metric"><b id="sQuestions">0%</b><span class="muted">questões concluídas</span></div></div><div class="card" id="subjectPerformance"></div></section>
 
-<section id="more" class="view"><h1>Mais</h1><div class="card"><h3>Estudar offline</h3>
+<section id="more" class="view"><h1>Mais</h1>
+<div class="card"><div style="display:flex;align-items:center;gap:14px">
+<img src="./pcmg-192.png" width="56" height="56" style="border-radius:14px" alt="">
+<div><h3 style="margin:0">PC-MG</h3><span class="hint">Investigador de Polícia</span></div></div>
+<p id="installNotice" role="status">Abra o PC-MG direto da tela inicial.</p>
+<button type="button" class="primary" id="installPCMG">Instalar app</button>
+</div><div class="card"><h3>Estudar offline</h3>
 <p>Salve o aplicativo, os resumos e as questões neste aparelho. Com o modo offline ativo, o app abre a cópia salva mesmo com internet.</p>
 <p id="pcNet" class="hint"></p>
 <p id="pcStatus" role="status" aria-live="polite" style="font-weight:600">Verificando conteúdo…</p>
@@ -118,19 +132,47 @@ function backup(){let blob=new Blob([JSON.stringify(state,null,2)],{type:'applic
 document.getElementById('restoreFile').addEventListener('change',async e=>{let f=e.target.files[0];if(!f)return;try{let x=JSON.parse(await f.text());if(!x||typeof x!=='object'||!x.lessons)throw Error();state={lessons:x.lessons,tasks:x.tasks||[],drafts:x.drafts||[],notes:x.notes||[]};save();document.getElementById('backupStatus').textContent='Backup restaurado neste aparelho.'}catch(err){document.getElementById('backupStatus').textContent='Arquivo inválido ou incompatível.'}});
 function renderAll(){let a=allLessons(),t=a.filter(x=>x.theory).length,q=a.filter(x=>x.questions).length;document.getElementById('mLessons').textContent=a.length;document.getElementById('mTheory').textContent=t;document.getElementById('mQuestions').textContent=q;document.getElementById('mTasks').textContent=state.tasks.filter(x=>!x.done).length;renderLessons();renderStats();renderTasks();renderDrafts();renderNotes()}
 let qi=0;const qsel=document.getElementById('quizLesson'),qs=document.getElementById('quizSubject');subjects.forEach(s=>qs.add(new Option(s,s)));qs.value='Criminologia';function selectQuizSubject(){qsel.innerHTML='';arr(qs.value).forEach((l,i)=>qsel.add(new Option(l.name,i)));qi=0;quiz()}function currentQuestions(){return lessonContent(qs.value,arr(qs.value)[Number(qsel.value)])?.questions||[]}function quiz(){let a=currentQuestions();qi=Math.max(0,Math.min(qi,a.length-1));document.getElementById('quizCount').textContent=a.length?'QUESTÃO '+(qi+1)+' DE '+a.length:'BANCO EM PREPARAÇÃO';document.getElementById('quizBar').style.width=(a.length?(qi+1)*100/a.length:0)+'%';document.getElementById('quizText').textContent=a.length?a[qi][0]:'As questões desta aula ainda não foram elaboradas.';document.getElementById('quizFeedback').textContent='';document.querySelectorAll('#shorts .quiz-actions button,#shorts .quiz-nav button').forEach(b=>b.disabled=!a.length)}function answer(v){let q=currentQuestions()[qi];if(!q)return;document.getElementById('quizFeedback').textContent=(v===q[1]?'Acertou! ':'Errou. ')+'Gabarito: '+(q[1]?'CERTO':'ERRADO')+'. '+q[2]}selectQuizSubject();quiz();renderAll();
+(()=>{
+ const btn=document.getElementById('installPCMG'), msg=document.getElementById('installNotice');
+ const mode=window.matchMedia('(display-mode: standalone)');
+ let installed=!!navigator.standalone||mode.matches;
+ function showInstall(){
+   if(installed||mode.matches){btn.hidden=true;btn.style.display='none';msg.textContent='App instalado neste aparelho.'}
+   else if(pcmgInstallEvent){btn.disabled=false;msg.textContent='Instale o PC-MG para abrir direto da tela inicial.'}
+ }
+ window.addEventListener('pcmg-ready',showInstall);
+ window.addEventListener('appinstalled',()=>{installed=true;pcmgInstallEvent=null;showInstall()});
+ mode.addEventListener?.('change',showInstall);
+ function help(){
+   const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+   msg.textContent=ios?'No Safari, toque em Compartilhar → Adicionar à Tela de Início → Adicionar.':/Android/i.test(navigator.userAgent)?'No Chrome, toque em ⋮ → Adicionar à tela inicial → Instalar. Se aparecer Abrir no app, ele já está instalado.':'No Chrome ou Edge, procure o ícone de instalação na barra de endereço ou a opção de instalar no menu do navegador. Se já estiver instalado, escolha Abrir no app.';
+ }
+ btn.onclick=async()=>{
+   const ev=pcmgInstallEvent;
+   if(!ev){help();return}
+   pcmgInstallEvent=null;btn.disabled=true;
+   try{
+     await ev.prompt();
+     const choice=await ev.userChoice;
+     if(!installed)msg.textContent=choice.outcome==='accepted'?'Instalação solicitada. Aguarde a confirmação do aparelho.':'Instalação cancelada. Você pode tentar novamente.';
+   }catch{if(!installed)help()}
+   finally{btn.disabled=false;showInstall()}
+ };
+ showInstall();
+})();
 (async function setupOffline(){
  const toggle=document.getElementById('pcToggle'),refresh=document.getElementById('pcRefresh'),status=document.getElementById('pcStatus');
  const net=()=>document.getElementById('pcNet').textContent=navigator.onLine?'Com conexão de rede':'Sem conexão de rede';
  net(); window.addEventListener('online',net);window.addEventListener('offline',net);
  if(!('serviceWorker' in navigator)||!('caches' in window)){status.textContent='Abra o link do app no Chrome com HTTPS para usar o modo offline.';return}
- const files=["./index.html","./manifest.webmanifest","./conteudos/criminologia.js","./conteudos/administrativo.js","./conteudos/civil.js","./conteudos/constitucional-1.js","./conteudos/constitucional-2.js","./conteudos/penal-1.js","./conteudos/penal-2.js","./conteudos/processual-penal.js","./conteudos/topicos.js"],flag='./modo-offline';
+ const files=["./index.html","./manifest.webmanifest","./pcmg-192.png","./pcmg-512.png","./conteudos/criminologia.js","./conteudos/administrativo.js","./conteudos/civil.js","./conteudos/constitucional-1.js","./conteudos/constitucional-2.js","./conteudos/penal-1.js","./conteudos/penal-2.js","./conteudos/processual-penal.js","./conteudos/topicos.js"],flag='./modo-offline';
  const busy=b=>{toggle.disabled=b;refresh.disabled=b};
  try{
   const reg=await navigator.serviceWorker.register('./sw.js').catch(()=>navigator.serviceWorker.getRegistration());
   if(!reg)throw Error();
   const prefs=await caches.open('pcmg-preferencias');
   const active=async()=>!!await prefs.match(flag);
-  const cache=()=>caches.open('civil-mg-v11');
+  const cache=()=>caches.open('civil-mg-v12');
   async function check(){
     const c=await cache();
     return (await Promise.all(files.map(async f=>(await c.match(f))?.ok))).every(Boolean);

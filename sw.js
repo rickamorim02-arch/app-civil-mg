@@ -1,5 +1,5 @@
-const CACHE='civil-mg-v11';
-const FILES=["./index.html","./manifest.webmanifest","./conteudos/criminologia.js","./conteudos/administrativo.js","./conteudos/civil.js","./conteudos/constitucional-1.js","./conteudos/constitucional-2.js","./conteudos/penal-1.js","./conteudos/penal-2.js","./conteudos/processual-penal.js","./conteudos/topicos.js"];
+const CACHE='civil-mg-v12';
+const FILES=["./index.html","./manifest.webmanifest","./pcmg-192.png","./pcmg-512.png","./conteudos/criminologia.js","./conteudos/administrativo.js","./conteudos/civil.js","./conteudos/constitucional-1.js","./conteudos/constitucional-2.js","./conteudos/penal-1.js","./conteudos/penal-2.js","./conteudos/processual-penal.js","./conteudos/topicos.js"];
 const pref='pcmg-preferencias', flag='./modo-offline';
 const root=new URL('./',self.location.href);
 const urls=new Set(FILES.map(f=>new URL(f,root).href));
