@@ -69,7 +69,14 @@ nav{background:#0d2037;border:0}nav button{color:#b7c8db}nav button.active{backg
 
 <section id="stats" class="view"><h1>Desempenho</h1><p class="muted">Resumo calculado a partir das marcações realizadas neste aparelho.</p><div class="grid"><div class="card metric"><b id="sTotal">0</b><span class="muted">aulas</span></div><div class="card metric"><b id="sTheory">0%</b><span class="muted">teoria concluída</span></div><div class="card metric"><b id="sQuestions">0%</b><span class="muted">questões concluídas</span></div></div><div class="card" id="subjectPerformance"></div></section>
 
-<section id="more" class="view"><h1>Mais</h1><div class="card"><h3>Anotações</h3><input id="noteTitle" type="text" placeholder="Título"><textarea id="noteBody" placeholder="Sua anotação..."></textarea><button class="primary" onclick="addNote()">Salvar anotação</button><div id="noteList"></div></div><div class="card"><h3>Backup dos dados</h3><p class="muted">Exporte uma cópia local ou restaure um backup JSON. Guarde o arquivo em local seguro.</p><button class="primary" onclick="backup()">Exportar backup</button><label style="display:block;margin-top:12px">Restaurar backup<input id="restoreFile" type="file" accept="application/json"></label><p id="backupStatus" class="hint"></p></div><div class="card"><h3>Privacidade e armazenamento</h3><p>Os dados deste MVP ficam no armazenamento local do navegador neste aparelho. Não há sincronização entre dispositivos nesta versão.</p><button onclick="window.print()">Imprimir página</button></div></section>
+<section id="more" class="view"><h1>Mais</h1><div class="card"><h3>Estudar offline</h3>
+<p>Salve o aplicativo, os resumos e as questões neste aparelho. Com o modo offline ativo, o app abre a cópia salva mesmo com internet.</p>
+<p id="pcNet" class="hint"></p>
+<p id="pcStatus" role="status" aria-live="polite" style="font-weight:600">Verificando conteúdo…</p>
+<div style="display:flex;flex-wrap:wrap;gap:10px">
+<button type="button" class="primary" id="pcToggle" disabled>Ativar modo offline</button>
+<button type="button" id="pcRefresh" disabled>Atualizar conteúdo</button></div>
+<p class="hint">Abra o app uma vez com internet em cada aparelho. Manter o modo offline desativado permite buscar novidades automaticamente. Use o backup para proteger seu progresso.</p></div><div class="card"><h3>Anotações</h3><input id="noteTitle" type="text" placeholder="Título"><textarea id="noteBody" placeholder="Sua anotação..."></textarea><button class="primary" onclick="addNote()">Salvar anotação</button><div id="noteList"></div></div><div class="card"><h3>Backup dos dados</h3><p class="muted">Exporte uma cópia local ou restaure um backup JSON. Guarde o arquivo em local seguro.</p><button class="primary" onclick="backup()">Exportar backup</button><label style="display:block;margin-top:12px">Restaurar backup<input id="restoreFile" type="file" accept="application/json"></label><p id="backupStatus" class="hint"></p></div><div class="card"><h3>Privacidade e armazenamento</h3><p>Os dados deste MVP ficam no armazenamento local do navegador neste aparelho. Não há sincronização entre dispositivos nesta versão.</p><button onclick="window.print()">Imprimir página</button></div></section>
 </main>
 <nav aria-label="Navegação principal">
 <button data-view="home"><span>⌂</span>Início</button><button data-view="shorts" class="active"><span>⚡</span>Shorts</button><button data-view="reading"><span>▤</span>Leitura</button><button data-view="disc"><span>✎</span>Discursivas</button><button data-view="tasks"><span>☑</span>Tarefas</button><button data-view="stats"><span>▥</span>Desempenho</button><button data-view="more"><span>⋯</span>Mais</button>
@@ -111,5 +118,55 @@ function backup(){let blob=new Blob([JSON.stringify(state,null,2)],{type:'applic
 document.getElementById('restoreFile').addEventListener('change',async e=>{let f=e.target.files[0];if(!f)return;try{let x=JSON.parse(await f.text());if(!x||typeof x!=='object'||!x.lessons)throw Error();state={lessons:x.lessons,tasks:x.tasks||[],drafts:x.drafts||[],notes:x.notes||[]};save();document.getElementById('backupStatus').textContent='Backup restaurado neste aparelho.'}catch(err){document.getElementById('backupStatus').textContent='Arquivo inválido ou incompatível.'}});
 function renderAll(){let a=allLessons(),t=a.filter(x=>x.theory).length,q=a.filter(x=>x.questions).length;document.getElementById('mLessons').textContent=a.length;document.getElementById('mTheory').textContent=t;document.getElementById('mQuestions').textContent=q;document.getElementById('mTasks').textContent=state.tasks.filter(x=>!x.done).length;renderLessons();renderStats();renderTasks();renderDrafts();renderNotes()}
 let qi=0;const qsel=document.getElementById('quizLesson'),qs=document.getElementById('quizSubject');subjects.forEach(s=>qs.add(new Option(s,s)));qs.value='Criminologia';function selectQuizSubject(){qsel.innerHTML='';arr(qs.value).forEach((l,i)=>qsel.add(new Option(l.name,i)));qi=0;quiz()}function currentQuestions(){return lessonContent(qs.value,arr(qs.value)[Number(qsel.value)])?.questions||[]}function quiz(){let a=currentQuestions();qi=Math.max(0,Math.min(qi,a.length-1));document.getElementById('quizCount').textContent=a.length?'QUESTÃO '+(qi+1)+' DE '+a.length:'BANCO EM PREPARAÇÃO';document.getElementById('quizBar').style.width=(a.length?(qi+1)*100/a.length:0)+'%';document.getElementById('quizText').textContent=a.length?a[qi][0]:'As questões desta aula ainda não foram elaboradas.';document.getElementById('quizFeedback').textContent='';document.querySelectorAll('#shorts .quiz-actions button,#shorts .quiz-nav button').forEach(b=>b.disabled=!a.length)}function answer(v){let q=currentQuestions()[qi];if(!q)return;document.getElementById('quizFeedback').textContent=(v===q[1]?'Acertou! ':'Errou. ')+'Gabarito: '+(q[1]?'CERTO':'ERRADO')+'. '+q[2]}selectQuizSubject();quiz();renderAll();
-if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+(async function setupOffline(){
+ const toggle=document.getElementById('pcToggle'),refresh=document.getElementById('pcRefresh'),status=document.getElementById('pcStatus');
+ const net=()=>document.getElementById('pcNet').textContent=navigator.onLine?'Com conexão de rede':'Sem conexão de rede';
+ net(); window.addEventListener('online',net);window.addEventListener('offline',net);
+ if(!('serviceWorker' in navigator)||!('caches' in window)){status.textContent='Abra o link do app no Chrome com HTTPS para usar o modo offline.';return}
+ const files=["./index.html","./manifest.webmanifest","./conteudos/criminologia.js","./conteudos/administrativo.js","./conteudos/civil.js","./conteudos/constitucional-1.js","./conteudos/constitucional-2.js","./conteudos/penal-1.js","./conteudos/penal-2.js","./conteudos/processual-penal.js","./conteudos/topicos.js"],flag='./modo-offline';
+ const busy=b=>{toggle.disabled=b;refresh.disabled=b};
+ try{
+  const reg=await navigator.serviceWorker.register('./sw.js').catch(()=>navigator.serviceWorker.getRegistration());
+  if(!reg)throw Error();
+  const prefs=await caches.open('pcmg-preferencias');
+  const active=async()=>!!await prefs.match(flag);
+  const cache=()=>caches.open('civil-mg-v11');
+  async function check(){
+    const c=await cache();
+    return (await Promise.all(files.map(async f=>(await c.match(f))?.ok))).every(Boolean);
+  }
+  async function show(extra=''){
+    const on=await active(),ok=await check()&&!!navigator.serviceWorker.controller;
+    toggle.textContent=on?'Desativar modo offline':'Ativar modo offline';
+    refresh.textContent=ok?'Atualizar conteúdo':'Baixar conteúdo';
+    status.style.color=ok?'var(--green)':'var(--navy)';
+    status.textContent=(ok?(on?'Modo offline ativo.':'Pronto para uso sem internet.'):'Preparação incompleta. Conecte-se e baixe o conteúdo.')+' '+extra;
+  }
+  async function download(){
+    if(!navigator.onLine)throw Error();
+    status.textContent='Baixando o app e o material de estudo…';
+    await reg.update();
+    const c=await cache();
+    await c.addAll(files.map(f=>new Request(new URL(f,location.href),{cache:'reload',redirect:'error'})));
+    if(!await check())throw Error();
+  }
+  async function run(update){
+    busy(true);
+    try{
+      if(update){await download();await show('Conteúdo atualizado. Reabra o app para carregar as novidades.')}
+      else if(await active()){await prefs.delete(flag);await show('Modo automático. A cópia continua salva.')}
+      else{
+        if(!await check())await download();
+        await prefs.put(flag,new Response('1'));await show();
+      }
+    }catch{await show('Não foi possível concluir. Confira a conexão e o espaço livre e tente novamente.')}
+    finally{busy(false)}
+  }
+  toggle.onclick=()=>run(false);refresh.onclick=()=>run(true);
+  navigator.serviceWorker.addEventListener('controllerchange',()=>show());
+  document.querySelector('[data-view="more"]').addEventListener('click',()=>{if(!toggle.disabled)show()});
+  await show();busy(false);
+  navigator.serviceWorker.ready.then(()=>show());
+ }catch{status.textContent='Não foi possível acessar o armazenamento offline. Verifique as permissões do navegador e recarregue o app.'}
+})();
 </script></body></html>
