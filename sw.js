@@ -1,1 +1,31 @@
-const CACHE='civil-mg-v10';const FILES=['./','./index.html','./manifest.webmanifest','./conteudos/criminologia.js','./conteudos/administrativo.js','./conteudos/civil.js','./conteudos/constitucional-1.js','./conteudos/constitucional-2.js','./conteudos/penal-1.js','./conteudos/penal-2.js','./conteudos/processual-penal.js','./conteudos/topicos.js'];self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('civil-mg-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==self.location.origin)return;e.respondWith(fetch(e.request).then(res=>{if(res.ok){const copy=res.clone();e.waitUntil(caches.open(CACHE).then(c=>c.put(e.request,copy)))}return res}).catch(async()=>await caches.match(e.request)||(e.request.mode==='navigate'?await caches.match('./index.html'):Response.error())||Response.error()))});
+const CACHE='civil-mg-v11';
+const FILES=["./index.html","./manifest.webmanifest","./conteudos/criminologia.js","./conteudos/administrativo.js","./conteudos/civil.js","./conteudos/constitucional-1.js","./conteudos/constitucional-2.js","./conteudos/penal-1.js","./conteudos/penal-2.js","./conteudos/processual-penal.js","./conteudos/topicos.js"];
+const pref='pcmg-preferencias', flag='./modo-offline';
+const root=new URL('./',self.location.href);
+const urls=new Set(FILES.map(f=>new URL(f,root).href));
+self.addEventListener('install',e=>e.waitUntil((async()=>{
+  const c=await caches.open(CACHE);
+  await c.addAll(FILES.map(f=>new Request(new URL(f,root),{cache:'reload'})));
+  await self.skipWaiting();
+})()));
+self.addEventListener('activate',e=>e.waitUntil((async()=>{
+  await self.clients.claim();
+  for(const k of await caches.keys())if(k.startsWith('civil-mg-v')&&k!==CACHE)await caches.delete(k);
+})()));
+self.addEventListener('fetch',e=>{
+  const req=e.request, u=new URL(req.url);
+  if(req.method!=='GET'||u.origin!==root.origin)return;
+  u.search='';u.hash='';
+  if(u.href===root.href)u.pathname+='index.html';
+  if(!urls.has(u.href)||(!req.destination&&req.cache==='reload'))return;
+  e.respondWith((async()=>{
+    const c=await caches.open(CACHE), saved=await c.match(u.href);
+    if(saved&&(await caches.match(flag,{cacheName:pref})||self.navigator.onLine===false))return saved;
+    try{
+      const r=await fetch(req,{signal:AbortSignal.timeout(6000)});
+      if(!r.ok||r.redirected||(/\.js$/.test(u.pathname)&&!/javascript/i.test(r.headers.get('content-type')||'')))return saved||r;
+      try{await c.put(u.href,r.clone())}catch{}
+      return r;
+    }catch{return saved||Response.error()}
+  })());
+});
