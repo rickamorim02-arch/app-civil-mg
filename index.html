@@ -132,6 +132,7 @@ header[hidden],#quizFeedback:empty{display:none}
 <script src="conteudos/rlm-2.js"></script>
 <script src="conteudos/rlm-3.js"></script>
 <script src="conteudos/rlm-4.js"></script>
+<script src="conteudos/rlm-5.js"></script>
 <script>
 const PLAN={"Língua Portuguesa":13,"Raciocínio Lógico-Matemático":26,"Estatística":9,"Informática Básica":10,"Direito Constitucional":14,"Direito Administrativo":10,"Direito Civil":5,"Direito Penal":12,"Direito Processual Penal":6,"Legislação Penal e Processual Extravagante":10,"Legislação Especial":5,"Lei Orgânica da PCMG":3,"Direitos Humanos":15,"Criminologia":8,"Medicina Legal":15};const subjects=Object.keys(PLAN);const ADM=["Regime jurídico-administrativo e princípios","Noções iniciais de Direito Administrativo","Organização administrativa e autarquias","Empresas estatais e fundações públicas","Poderes administrativos","Atos administrativos","Serviços públicos","Responsabilidade civil do Estado","Agentes públicos","Improbidade administrativa"];
 const CONTENT=globalThis.PCMG_CONTENT||{};const CRIM=(CONTENT['Criminologia']||[]).map(l=>[l.title,l.summary,...(l.extra||[])]);function lessonContent(s,l){if(!l)return null;const id=String(l.id);const prefix=s==='Criminologia'?'crim-':'planned-'+s+'-';if(!id.startsWith(prefix))return null;return CONTENT[s]?.[Number(id.slice(prefix.length))]||null;}
@@ -193,14 +194,14 @@ let qi=0;const qsel=document.getElementById('quizLesson'),qs=document.getElement
  const net=()=>document.getElementById('pcNet').textContent=navigator.onLine?'Com conexão de rede':'Sem conexão de rede';
  net(); window.addEventListener('online',net);window.addEventListener('offline',net);
  if(!('serviceWorker' in navigator)||!('caches' in window)){status.textContent='Abra o link do app no Chrome com HTTPS para usar o modo offline.';return}
- const files=["./index.html","./manifest.webmanifest","./pcmg-192.png","./pcmg-512.png","./conteudos/criminologia.js","./conteudos/administrativo.js","./conteudos/civil.js","./conteudos/constitucional-1.js","./conteudos/constitucional-2.js","./conteudos/penal-1.js","./conteudos/penal-2.js","./conteudos/processual-penal.js","./conteudos/topicos.js","./conteudos/dh-1.js","./conteudos/dh-2.js","./conteudos/dh-3.js","./conteudos/estatistica.js","./conteudos/legislacao-especial.js","./conteudos/legislacao-penal.js","./conteudos/lei-organica.js","./conteudos/medicina-legal-1.js","./conteudos/medicina-legal-2.js","./conteudos/medicina-legal-3.js","./conteudos/informatica-1.js","./conteudos/informatica-2.js","./conteudos/portugues-1.js","./conteudos/portugues-2.js","./conteudos/portugues-3.js","./conteudos/rlm-1.js","./conteudos/rlm-2.js","./conteudos/rlm-3.js","./conteudos/rlm-4.js"],flag='./modo-offline';
+ const files=["./index.html","./manifest.webmanifest","./pcmg-192.png","./pcmg-512.png","./conteudos/criminologia.js","./conteudos/administrativo.js","./conteudos/civil.js","./conteudos/constitucional-1.js","./conteudos/constitucional-2.js","./conteudos/penal-1.js","./conteudos/penal-2.js","./conteudos/processual-penal.js","./conteudos/topicos.js","./conteudos/dh-1.js","./conteudos/dh-2.js","./conteudos/dh-3.js","./conteudos/estatistica.js","./conteudos/legislacao-especial.js","./conteudos/legislacao-penal.js","./conteudos/lei-organica.js","./conteudos/medicina-legal-1.js","./conteudos/medicina-legal-2.js","./conteudos/medicina-legal-3.js","./conteudos/informatica-1.js","./conteudos/informatica-2.js","./conteudos/portugues-1.js","./conteudos/portugues-2.js","./conteudos/portugues-3.js","./conteudos/rlm-1.js","./conteudos/rlm-2.js","./conteudos/rlm-3.js","./conteudos/rlm-4.js","./conteudos/rlm-5.js"],flag='./modo-offline';
  const busy=b=>{toggle.disabled=b;refresh.disabled=b};
  try{
   const reg=await navigator.serviceWorker.register('./sw.js').catch(()=>navigator.serviceWorker.getRegistration());
   if(!reg)throw Error();
   const prefs=await caches.open('pcmg-preferencias');
   const active=async()=>!!await prefs.match(flag);
-  const cache=()=>caches.open('civil-mg-v22');
+  const cache=()=>caches.open('civil-mg-v23');
   async function check(){
     const c=await cache();
     return (await Promise.all(files.map(async f=>(await c.match(f))?.ok))).every(Boolean);
