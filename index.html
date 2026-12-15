@@ -201,7 +201,7 @@ let qi=0;const qsel=document.getElementById('quizLesson'),qs=document.getElement
   if(!reg)throw Error();
   const prefs=await caches.open('pcmg-preferencias');
   const active=async()=>!!await prefs.match(flag);
-  const cache=()=>caches.open('civil-mg-v23');
+  const cache=()=>caches.open('civil-mg-v24');
   async function check(){
     const c=await cache();
     return (await Promise.all(files.map(async f=>(await c.match(f))?.ok))).every(Boolean);
