@@ -91,7 +91,7 @@ header[hidden],#quizFeedback:empty{display:none}
 <strong id="rate" style="font-size:2rem;color:#14654e"></strong>
 <div id="totals"></div>
 <p class="hint">Shorts · Conta apenas a primeira resposta de cada questão desde a atualização.</p>
-<details id="rates"><summary style="cursor:pointer;font-weight:700">Por matéria</summary><div id="breakdown"></div></details>
+<details id="rates"><summary style="cursor:pointer;font-weight:700">Por matéria e aula</summary><div id="breakdown"></div></details>
 </div>
 <div class="card"><div style="display:flex;align-items:center;gap:14px">
 <img src="./pcmg-192.png" width="56" height="56" style="border-radius:14px" alt="">
@@ -172,7 +172,17 @@ function cleanScores(data){
  return out
 }
 function renderAccuracy(){
- const rows=subjects.map(s=>[s,Object.entries(state.scores||{}).filter(([k])=>k.startsWith(s+'|')).map(([,v])=>v)]).filter(([,a])=>a.length)
+ const groups=new Map()
+ for(const [key,result] of Object.entries(state.scores||{})){
+   const [subject,lesson]=key.split('|')
+   const id=subject+'|'+lesson
+   if(!groups.has(id))groups.set(id,[])
+   groups.get(id).push(result)
+ }
+ const rows=subjects.map(name=>{
+   const lessons=arr(name).map((l,i)=>[l.name,groups.get(name+'|'+i)||[]])
+   return [name,lessons.flatMap(([,answers])=>answers),lessons]
+ }).filter(([,a])=>a.length)
  const all=rows.flatMap(([,a])=>a)
  const pct=a=>(a.filter(Boolean).length*100/a.length).toLocaleString('pt-BR',{maximumFractionDigits:1})+'%'
  const hits=all.filter(Boolean).length
@@ -180,12 +190,29 @@ function renderAccuracy(){
  document.getElementById('totals').textContent=all.length?'Acertos · '+hits+'   |   Erros · '+(all.length-hits)+'   |   Total · '+all.length:'Responda uma questão nos Shorts para ver seu índice.'
  document.getElementById('rates').hidden=!all.length
  const box=document.getElementById('breakdown')
+ const expanded=new Set(Array.from(box.children||[]).filter(d=>d.open).map(d=>d.dataset.subject))
  box.innerHTML=''
- for(const [name,a] of rows){
-   const row=document.createElement('div')
-   row.style.cssText='padding:10px 0;border-bottom:1px solid #dde5ed'
-   row.textContent=name+' · '+pct(a)+' ('+a.filter(Boolean).length+'/'+a.length+')'
-   box.append(row)
+ for(const [name,a,lessons] of rows){
+   const group=document.createElement('details')
+   group.dataset.subject=name
+   group.open=expanded.has(name)
+   group.style.cssText='padding:12px 0;border-bottom:1px solid #dde5ed'
+   const header=document.createElement('summary')
+   header.style.cssText='cursor:pointer;font-weight:700'
+   header.textContent=name+' · '+pct(a)+' ('+a.filter(Boolean).length+'/'+a.length+')'
+   group.append(header)
+   for(const [title,answers] of lessons){
+     const item=document.createElement('div')
+     item.style.cssText='padding:12px 0 6px;border-top:1px solid #e5ebf1;margin-top:8px;overflow-wrap:anywhere'
+     const label=document.createElement('div'),score=document.createElement('strong')
+     label.textContent=title
+     const n=answers.length,h=answers.filter(Boolean).length
+     score.style.color=n?'#14654e':'#64748b'
+     score.textContent=n?pct(answers)+' · Acertos '+h+' · Erros '+(n-h)+' · Total '+n:'Sem respostas'
+     item.append(label,score)
+     group.append(item)
+   }
+   box.append(group)
  }
 }
 function renderAll(){renderAccuracy();allLessons();renderLessons();renderStats();renderTasks();renderNotes()}
@@ -237,7 +264,7 @@ document.getElementById('quizFeedback').textContent=(v===q[1]?'Acertou! ':'Errou
   if(!reg)throw Error();
   const prefs=await caches.open('pcmg-preferencias');
   const active=async()=>!!await prefs.match(flag);
-  const cache=()=>caches.open('civil-mg-v26');
+  const cache=()=>caches.open('civil-mg-v27');
   async function check(){
     const c=await cache();
     return (await Promise.all(files.map(async f=>(await c.match(f))?.ok))).every(Boolean);
