@@ -75,7 +75,7 @@ header[hidden],#quizFeedback:empty{display:none}
 <main>
 
 
-<section id="shorts" class="view active"><h1>Shorts</h1><div class="card"><details class="quiz-head"><summary id="quizChoice" aria-label="Escolher matéria e aula">Matéria e aula</summary><label for="quizSubject">Matéria</label><select id="quizSubject" onchange="selectQuizSubject()"></select><label for="quizLesson">Aula</label><select id="quizLesson" onchange="qi=0;quiz();this.closest('details').open=false"></select></details><div class="quiz-body"><p id="quizCount"></p><div class="quiz-track"><i id="quizBar"></i></div><p id="quizText"></p><div class="quiz-actions"><button onclick="answer(true)">✓ Certo</button><button onclick="answer(false)">× Errado</button></div><p id="quizFeedback" aria-live="polite"></p><div class="quiz-nav"><button onclick="qi=Math.max(0,qi-1);quiz()">‹ Anterior</button><button onclick="qi++;quiz()">Próxima ›</button></div></div></div></section>
+<section id="shorts" class="view active"><h1>Shorts</h1><div class="card"><details class="quiz-head"><summary id="quizChoice" aria-label="Escolher matéria e aula">Matéria e aula</summary><label for="quizSubject">Matéria</label><select id="quizSubject" onchange="selectQuizSubject()"></select><label for="quizLesson">Aula</label><select id="quizLesson" onchange="qi=0;quiz();this.closest('details').open=false"></select></details><div class="quiz-body"><p id="quizCount"></p><div id="record" class="hint" role="status"></div><div class="quiz-track"><i id="quizBar"></i></div><p id="quizText"></p><div class="quiz-actions"><button onclick="answer(true)">✓ Certo</button><button onclick="answer(false)">× Errado</button></div><p id="quizFeedback" aria-live="polite"></p><div class="quiz-nav"><button onclick="qi=Math.max(0,qi-1);quiz()">‹ Anterior</button><button onclick="qi++;quiz()">Próxima ›</button></div></div></div></section>
 
 <section id="reading" class="view"><h1>Leitura</h1><p class="muted">Cadastre aulas e acompanhe teoria e questões separadamente.</p><div class="card"><label for="subjectSelect"><b>Matéria</b></label><select id="subjectSelect"></select><div id="lessonList"></div><hr style="border:0;border-top:1px solid var(--line);margin:14px 0"><h3>Adicionar aula</h3><input id="lessonName" type="text" placeholder="Ex.: Aula 01 — Introdução"><button class="primary" onclick="addLesson()">Adicionar aula</button></div>
 <div class="card"><h3>Matérias do edital</h3><div id="subjectList"></div></div></section>
@@ -91,7 +91,7 @@ header[hidden],#quizFeedback:empty{display:none}
 <strong id="rate" style="font-size:2rem;color:#14654e"></strong>
 <div id="totals"></div>
 <p class="hint">Shorts · Conta apenas a primeira resposta de cada questão desde a atualização.</p>
-<details id="rates"><summary style="cursor:pointer;font-weight:700">Por matéria e aula</summary><div id="breakdown"></div></details>
+<details style="margin:12px 0"><summary>Recuperar respostas de um backup</summary><p class="hint">Selecione um backup JSON do PC-MG. Só serão acrescentadas respostas ausentes. As demais marcações ficam como estão.</p><input type="file" id="scoreFile" accept=".json,application/json"><p id="recovery" role="status"></p></details><details id="rates"><summary style="cursor:pointer;font-weight:700">Por matéria e aula</summary><div id="breakdown"></div></details>
 </div>
 <div class="card"><div style="display:flex;align-items:center;gap:14px">
 <img src="./pcmg-192.png" width="56" height="56" style="border-radius:14px" alt="">
@@ -145,8 +145,8 @@ const CONTENT=globalThis.PCMG_CONTENT||{};const CRIM=(CONTENT['Criminologia']||[
 
 const KEY='civilmg_v1';let state=load();let cursor=0;
 function load(){try{return JSON.parse(localStorage.getItem(KEY))||{lessons:{},tasks:[],drafts:[],notes:[]}}catch(e){return{lessons:{},tasks:[],drafts:[],notes:[]}}}
-function save(){localStorage.setItem(KEY,JSON.stringify(state));renderAll()}
-function show(id){document.querySelector('header').hidden=id==='shorts';document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===id));if(id==='reading')renderLessons();if(id==='tasks')renderTasks();if(id==='stats')renderStats();if(id==='more'){renderNotes();renderAccuracy()}window.scrollTo(0,0)}
+function save(){mergeHistory();localStorage.setItem(KEY,JSON.stringify(state));renderAll()}
+function show(id){document.querySelector('header').hidden=id==='shorts';document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===id));if(id==='reading')renderLessons();if(id==='tasks')renderTasks();if(id==='stats')renderStats();if(id==='more'){mergeHistory();renderNotes();renderAccuracy()}window.scrollTo(0,0)}
 document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.view)));
 const sel=document.getElementById('subjectSelect');subjects.forEach((s,i)=>{let o=document.createElement('option');o.value=s;o.textContent=s;sel.append(o)});sel.value='Criminologia';sel.addEventListener('change',renderLessons);
 function arr(s){let a=state.lessons[s]||(state.lessons[s]=[]);if(s==='Criminologia')CRIM.forEach((l,i)=>{if(!a.some(x=>x.id==='crim-'+i))a.push({id:'crim-'+i,name:'Aula '+String(i).padStart(2,'0')+' — '+l[0],theory:false,questions:false})});if(s!=='Criminologia')for(let i=0;i<PLAN[s];i++){let id='planned-'+s+'-'+i;if(!a.some(x=>x.id===id))a.push({id,name:'Aula '+String(i).padStart(2,'0')+(s==='Direito Administrativo'?' — '+ADM[i]:''),theory:false,questions:false});if((s==='Direito Civil'||s==='Direito Constitucional'||s==='Direito Penal'||s==='Direito Processual Penal'||s==='Direitos Humanos'||s==='Estatística'||s==='Legislação Especial'||s==='Legislação Penal e Processual Extravagante'||s==='Lei Orgânica da PCMG'||s==='Medicina Legal'||s==='Informática Básica'||s==='Língua Portuguesa'||s==='Raciocínio Lógico-Matemático') && CONTENT[s]?.[i]){const row=a.find(x=>x.id===id),base='Aula '+String(i).padStart(2,'0');if(row.name===base)row.name=base+' — '+CONTENT[s][i].title}}return a}
@@ -161,8 +161,8 @@ function renderTasks(){let box=document.getElementById('taskList');box.innerHTML
 function nextSuggestion(){let a=subjects.filter(s=>arr(s).some(l=>!l.theory||!l.questions));if(!a.length){document.getElementById('nextTask').textContent='Cadastre aulas ou conclua as marcações atuais.';return}let s=a[cursor++%a.length],l=arr(s).find(x=>!x.theory)||arr(s).find(x=>!x.questions);document.getElementById('nextTask').textContent=s+' — '+(l?l.name:'Revisão');}
 function addNote(){let title=document.getElementById('noteTitle').value.trim(),body=document.getElementById('noteBody').value.trim();if(!title&&!body)return;state.notes.push({id:Date.now(),title:title||'Anotação',body});document.getElementById('noteTitle').value='';document.getElementById('noteBody').value='';save()}
 function renderNotes(){let b=document.getElementById('noteList');b.innerHTML='';state.notes.forEach(n=>{let d=document.createElement('div');d.className='lesson';let h=document.createElement('b');h.textContent=n.title;let p=document.createElement('p');p.textContent=n.body;d.append(h,p);b.append(d)})}
-function backup(){let blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='backup-app-civil-mg.json';a.click();URL.revokeObjectURL(url);document.getElementById('backupStatus').textContent='Backup exportado.'}
-document.getElementById('restoreFile').addEventListener('change',async e=>{let f=e.target.files[0];if(!f)return;try{let x=JSON.parse(await f.text());if(!x||typeof x!=='object'||!x.lessons)throw Error();state={lessons:x.lessons,tasks:x.tasks||[],drafts:x.drafts||[],notes:x.notes||[],scores:cleanScores(x.scores)};save();document.getElementById('backupStatus').textContent='Backup restaurado neste aparelho.'}catch(err){document.getElementById('backupStatus').textContent='Arquivo inválido ou incompatível.'}});
+function backup(){mergeHistory();let blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='backup-app-civil-mg.json';a.click();URL.revokeObjectURL(url);document.getElementById('backupStatus').textContent='Backup exportado.'}
+document.getElementById('restoreFile').addEventListener('change',async e=>{let f=e.target.files[0];if(!f)return;try{let x=JSON.parse(await f.text());if(!x||typeof x!=='object'||!x.lessons)throw Error();state={lessons:x.lessons,tasks:x.tasks||[],drafts:x.drafts||[],notes:x.notes||[],scores:{...cleanScores(x.scores),...state.scores}};save();document.getElementById('backupStatus').textContent='Backup restaurado neste aparelho.'}catch(err){document.getElementById('backupStatus').textContent='Arquivo inválido ou incompatível.'}});
 function cleanScores(data){
  const out={}
  for(const [key,value] of Object.entries(data||{})){
@@ -171,6 +171,48 @@ function cleanScores(data){
  }
  return out
 }
+const PREFIX='pcmg.answer.'
+function mergeHistory(extra={}){
+ const scores={...cleanScores(extra),...cleanScores(state.scores),...cleanScores(load().scores)}
+ try{
+   const saved={}
+   for(const key of Object.keys(localStorage)){
+     if(!key.startsWith(PREFIX))continue
+     const value=localStorage.getItem(key)
+     if(value==='1'||value==='0')saved[key.slice(PREFIX.length)]=value==='1'
+   }
+   Object.assign(scores,cleanScores(saved))
+   state.scores=scores
+   for(const [key,result] of Object.entries(scores)){
+     if(!(key in saved))localStorage.setItem(PREFIX+key,result?'1':'0')
+   }
+   return true
+ }catch{
+   state.scores=scores
+   document.getElementById('recovery').textContent='Armazenamento indisponível. Exporte um backup antes de fechar.'
+   return false
+ }
+}
+function markRecord(){
+ const value=state.scores?.[[qs.value,qsel.value,qi].join('|')]
+ document.getElementById('record').textContent=typeof value==='boolean'?'Primeira resposta registrada · '+(value?'Acerto':'Erro'):''
+}
+document.getElementById('scoreFile').addEventListener('change',async e=>{
+ const file=e.target.files[0]
+ if(!file)return
+ const msg=document.getElementById('recovery')
+ try{
+   const data=JSON.parse(await file.text())
+   const incoming=cleanScores(data.scores)
+   if(!Object.keys(incoming).length){msg.textContent='Nenhuma resposta compatível neste arquivo.';return}
+   mergeHistory()
+   const before=Object.keys(state.scores).length
+   if(!mergeHistory(incoming))return
+   renderAccuracy();markRecord()
+   msg.textContent='Respostas acrescentadas · '+(Object.keys(state.scores).length-before)
+ }catch{msg.textContent='Não foi possível ler o backup.'}
+ finally{e.target.value=''}
+})
 function renderAccuracy(){
  const groups=new Map()
  for(const [key,result] of Object.entries(state.scores||{})){
@@ -215,15 +257,28 @@ function renderAccuracy(){
    box.append(group)
  }
 }
-function renderAll(){renderAccuracy();allLessons();renderLessons();renderStats();renderTasks();renderNotes()}
-let qi=0;const qsel=document.getElementById('quizLesson'),qs=document.getElementById('quizSubject');subjects.forEach(s=>qs.add(new Option(s,s)));qs.value='Criminologia';function selectQuizSubject(){qsel.innerHTML='';arr(qs.value).forEach((l,i)=>qsel.add(new Option(l.name,i)));qi=0;quiz()}function currentQuestions(){return lessonContent(qs.value,arr(qs.value)[Number(qsel.value)])?.questions||[]}function quiz(){document.getElementById('quizChoice').textContent=qs.value+' · '+(qsel.selectedOptions[0]?.textContent||'Escolher aula');let a=currentQuestions();qi=Math.max(0,Math.min(qi,a.length-1));document.getElementById('quizCount').textContent=a.length?'QUESTÃO '+(qi+1)+' DE '+a.length:'BANCO EM PREPARAÇÃO';document.getElementById('quizBar').style.width=(a.length?(qi+1)*100/a.length:0)+'%';document.getElementById('quizText').textContent=a.length?a[qi][0]:'As questões desta aula ainda não foram elaboradas.';document.getElementById('quizFeedback').textContent='';document.querySelectorAll('#shorts .quiz-actions button,#shorts .quiz-nav button').forEach(b=>b.disabled=!a.length)}function answer(v){let q=currentQuestions()[qi];if(!q)return;
+function renderAll(){markRecord();renderAccuracy();allLessons();renderLessons();renderStats();renderTasks();renderNotes()}
+let qi=0;const qsel=document.getElementById('quizLesson'),qs=document.getElementById('quizSubject');subjects.forEach(s=>qs.add(new Option(s,s)));qs.value='Criminologia';function selectQuizSubject(){qsel.innerHTML='';arr(qs.value).forEach((l,i)=>qsel.add(new Option(l.name,i)));qi=0;quiz()}function currentQuestions(){return lessonContent(qs.value,arr(qs.value)[Number(qsel.value)])?.questions||[]}function quiz(){document.getElementById('quizChoice').textContent=qs.value+' · '+(qsel.selectedOptions[0]?.textContent||'Escolher aula');let a=currentQuestions();qi=Math.max(0,Math.min(qi,a.length-1));document.getElementById('quizCount').textContent=a.length?'QUESTÃO '+(qi+1)+' DE '+a.length:'BANCO EM PREPARAÇÃO';document.getElementById('quizBar').style.width=(a.length?(qi+1)*100/a.length:0)+'%';document.getElementById('quizText').textContent=a.length?a[qi][0]:'As questões desta aula ainda não foram elaboradas.';markRecord();document.getElementById('quizFeedback').textContent='';document.querySelectorAll('#shorts .quiz-actions button,#shorts .quiz-nav button').forEach(b=>b.disabled=!a.length)}function answer(v){let q=currentQuestions()[qi];if(!q)return;
 const key=[qs.value,qsel.value,qi].join('|')
-state.scores ||= {}
-if(!(key in state.scores)){
- state.scores[key]=v===q[1]
- try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){document.getElementById('quizFeedback').textContent='Não foi possível salvar a resposta. '+q[2];delete state.scores[key];return}
-}
-document.getElementById('quizFeedback').textContent=(v===q[1]?'Acertou! ':'Errou. ')+'Gabarito: '+(q[1]?'CERTO':'ERRADO')+'. '+q[2]}selectQuizSubject();quiz();renderAll();
+try{
+ const old=localStorage.getItem(PREFIX+key)
+ if(old==='0'||old==='1')state.scores[key]=old==='1'
+ else{
+   const result=state.scores[key]??(v===q[1])
+   localStorage.setItem(PREFIX+key,result?'1':'0')
+   state.scores[key]=result
+ }
+ markRecord()
+}catch{document.getElementById('record').textContent='Resposta não salva. Confira o espaço disponível e exporte um backup.'}
+document.getElementById('quizFeedback').textContent=(v===q[1]?'Acertou! ':'Errou. ')+'Gabarito: '+(q[1]?'CERTO':'ERRADO')+'. '+q[2]}mergeHistory();selectQuizSubject();quiz();renderAll();
+function refreshRecords(){mergeHistory();markRecord();renderAccuracy()}
+window.addEventListener('pageshow',refreshRecords)
+let pendingRefresh
+window.addEventListener('storage',e=>{
+ if(e.key===KEY||e.key?.startsWith(PREFIX)){
+ clearTimeout(pendingRefresh);pendingRefresh=setTimeout(refreshRecords,100)
+ }
+});
 (()=>{
  const btn=document.getElementById('installPCMG'), msg=document.getElementById('installNotice');
  const mode=window.matchMedia('(display-mode: standalone)');
@@ -264,7 +319,7 @@ document.getElementById('quizFeedback').textContent=(v===q[1]?'Acertou! ':'Errou
   if(!reg)throw Error();
   const prefs=await caches.open('pcmg-preferencias');
   const active=async()=>!!await prefs.match(flag);
-  const cache=()=>caches.open('civil-mg-v27');
+  const cache=()=>caches.open('civil-mg-v28');
   async function check(){
     const c=await cache();
     return (await Promise.all(files.map(async f=>(await c.match(f))?.ok))).every(Boolean);

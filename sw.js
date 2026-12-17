@@ -1,4 +1,4 @@
-const CACHE='civil-mg-v27';
+const CACHE='civil-mg-v28';
 const FILES=["./index.html","./manifest.webmanifest","./pcmg-192.png","./pcmg-512.png","./conteudos/criminologia.js","./conteudos/administrativo.js","./conteudos/civil.js","./conteudos/constitucional-1.js","./conteudos/constitucional-2.js","./conteudos/penal-1.js","./conteudos/penal-2.js","./conteudos/processual-penal.js","./conteudos/topicos.js","./conteudos/dh-1.js","./conteudos/dh-2.js","./conteudos/dh-3.js","./conteudos/estatistica.js","./conteudos/legislacao-especial.js","./conteudos/legislacao-penal.js","./conteudos/lei-organica.js","./conteudos/medicina-legal-1.js","./conteudos/medicina-legal-2.js","./conteudos/medicina-legal-3.js","./conteudos/informatica-1.js","./conteudos/informatica-2.js","./conteudos/portugues-1.js","./conteudos/portugues-2.js","./conteudos/portugues-3.js","./conteudos/rlm-1.js","./conteudos/rlm-2.js","./conteudos/rlm-3.js","./conteudos/rlm-4.js","./conteudos/rlm-5.js"];
 const pref='pcmg-preferencias', flag='./modo-offline';
 const root=new URL('./',self.location.href);
